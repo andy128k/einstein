@@ -4,4 +4,5 @@ members = [
     "einstein-puzzle",
     "einstein-visuals",
     "einstein",
+    "einstein-iced",
 ]
