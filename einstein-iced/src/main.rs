@@ -1,72 +1,62 @@
-mod cell;
-mod error;
-mod locale;
-mod util;
-#[macro_use]
-mod resources;
-mod audio;
-mod storage;
 mod ui;
 
-use crate::audio::*;
-use crate::cell::RefCell;
-use crate::error::*;
-use crate::resources::messages::get_messages;
-use crate::ui::component::menu::make_menu;
-use crate::ui::context::*;
-use dirs::home_dir;
-use std::fs::create_dir_all;
-use std::process::exit;
-use std::rc::Rc;
+use iced::widget::{button, checkbox, column, container, pick_list, row, slider, text};
+use iced::{Alignment, Command, Element, Length, Sandbox, Settings, Subscription};
+use ui::component::menu::{main_menu, MainMenu, MainMenuMessage};
 
-fn real_main() -> Result<()> {
-    let home = home_dir().ok_or_else(|| format_err!("Home directory is not detected."))?;
-    create_dir_all(home.join(".einstein"))?;
+pub fn main() -> iced::Result {
+    // let mut menu = make_menu(get_messages(), state.clone())?;
+    // context.main_loop(&mut menu)?;
 
-    let state = Rc::new(RefCell::new(storage::Storage::load().unwrap_or_default()));
-
-    let sdl_context = sdl2::init().map_err(|e| format_err!("{}", e))?;
-    let video_subsystem = sdl_context.video().map_err(|e| format_err!("{}", e))?;
-    let _audio_subsystem = sdl_context.audio().map_err(|e| format_err!("{}", e))?;
-
-    let window = {
-        let mut builder = video_subsystem.window("Einstein 3.0", 800, 600);
-        if state.borrow().fullscreen {
-            builder.fullscreen();
-        }
-        builder.position_centered().build()?
-    };
-    let mut canvas = window.into_canvas().build()?;
-
-    let ttf = sdl2::ttf::init()?;
-    let audio = SdlAudio::new().map_err(|e| format_err!("{}", e))?;
-
-    audio.set_volume(state.borrow().volume);
-
-    {
-        let texture_creator = canvas.texture_creator();
-        let mut resource_manager =
-            resources::manager::ResourceManagerImpl::new(&texture_creator, &ttf);
-
-        let context = crate::ui::context::AppContext {
-            sdl_context: &sdl_context,
-            canvas: RefCell::new(&mut canvas),
-            resource_manager: &mut resource_manager,
-            audio: &audio,
-        };
-
-        let mut menu = make_menu(get_messages(), state.clone())?;
-        context.main_loop(&mut menu)?;
-    }
-
-    state.borrow_mut().save()?;
-
-    Ok(())
+    Counter::run(Settings::default())
 }
 
-fn main() {
-    if let Err(err) = real_main() {
-        eprintln!("{:#?}", err);
-        exit(1);
+struct Counter {
+    value: i32,
+}
+
+#[derive(Debug, Clone, Copy)]
+enum Message {
+    IncrementPressed,
+    DecrementPressed,
+    MainMenu(MainMenuMessage),
+}
+
+impl Sandbox for Counter {
+    type Message = Message;
+
+    fn new() -> Self {
+        Self { value: 0 }
+    }
+
+    fn title(&self) -> String {
+        String::from("Counter - Iced")
+    }
+
+    fn update(&mut self, message: Message) {
+        match message {
+            Message::IncrementPressed => {
+                self.value += 1;
+            }
+            Message::DecrementPressed => {
+                self.value -= 1;
+            }
+            Message::MainMenu(m) => {
+                eprintln!("MENU {:?}", m);
+                self.value += 10;
+            }
+        }
+    }
+
+    fn view(&self) -> Element<Message> {
+        column![
+            button("Increment").on_press(Message::IncrementPressed),
+            text(self.value).size(50),
+            button("Decrement").on_press(Message::DecrementPressed),
+            main_menu().map(Message::MainMenu),
+        ]
+        .padding(20)
+        .align_items(Alignment::Center)
+        .into()
     }
 }

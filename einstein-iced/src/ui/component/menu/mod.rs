@@ -1,31 +1,33 @@
-use crate::cell::RefCell;
-use crate::error::*;
-use crate::resources::manager::Resource;
-use crate::resources::messages::Messages;
-use crate::storage::*;
-use crate::ui::common::{HorizontalAlign, Size};
-use crate::ui::component::about_dialog::create_about_dialog;
-use crate::ui::component::dialog::*;
-use crate::ui::component::game::{new_game_widget, GamePrivate};
-use crate::ui::component::help_dialog::new_help_dialog;
-use crate::ui::component::load_dialog::new_load_game_dialog;
-use crate::ui::component::options_dialog::new_options_dialog;
-use crate::ui::component::topscores_dialog::create_topscores_dialog;
-use crate::ui::context::MainLoopQuit;
-use crate::ui::layout::grid::GridBuilder;
-use crate::ui::widget::common::*;
-use crate::ui::widget::container::Container;
-use crate::ui::widget::label::*;
-use crate::ui::widget::menu_button::*;
-use crate::ui::widget::widget::*;
-use sdl2::keyboard::Keycode;
-use sdl2::pixels::Color;
-use std::rc::Rc;
+use iced::widget::{button, column, component, image, image::Handle, Component};
+use iced::{Alignment, Element, Length, Renderer};
+use once_cell::sync::Lazy;
 
-const MENU_BG: Resource = resource!("./nova.bmp");
+// use crate::cell::RefCell;
+// use crate::error::*;
+// use crate::resources::manager::Resource;
+// use crate::resources::messages::Messages;
+// use crate::storage::*;
+// use crate::ui::common::{HorizontalAlign, Size};
+// use crate::ui::component::about_dialog::create_about_dialog;
+// use crate::ui::component::dialog::*;
+// use crate::ui::component::game::{new_game_widget, GamePrivate};
+// use crate::ui::component::help_dialog::new_help_dialog;
+// use crate::ui::component::load_dialog::new_load_game_dialog;
+// use crate::ui::component::options_dialog::new_options_dialog;
+// use crate::ui::component::topscores_dialog::create_topscores_dialog;
+// use crate::ui::context::MainLoopQuit;
+// use crate::ui::layout::grid::GridBuilder;
+// use crate::ui::widget::common::*;
+// use crate::ui::widget::container::Container;
+// use crate::ui::widget::label::*;
+// use crate::ui::widget::menu_button::*;
+// use crate::ui::widget::widget::*;
+// use sdl2::keyboard::Keycode;
+// use sdl2::pixels::Color;
+// use std::rc::Rc;
 
-#[derive(Clone)]
-enum MainMenuAction {
+#[derive(Debug, Clone, Copy)]
+pub enum MainMenuMessage {
     NewGame,
     LoadGame,
     ShowScores,
@@ -34,6 +36,45 @@ enum MainMenuAction {
     About,
     Exit,
 }
+
+pub struct MainMenu {}
+
+static MENU_BG: Lazy<Handle> = Lazy::new(|| Handle::from_memory(include_bytes!("./nova.bmp")));
+
+impl Component<MainMenuMessage, Renderer> for MainMenu {
+    type State = ();
+    type Event = MainMenuMessage;
+
+    fn update(&mut self, _state: &mut Self::State, event: Self::Event) -> Option<MainMenuMessage> {
+        Some(event)
+    }
+
+    fn view(&self, _state: &Self::State) -> Element<'_, Self::Event, Renderer> {
+        column![
+            // image(MENU_BG.clone()),
+            button("New Game").on_press(MainMenuMessage::NewGame),
+            button("Load Game").on_press(MainMenuMessage::LoadGame),
+            button("Show Scores").on_press(MainMenuMessage::ShowScores),
+            button("Help").on_press(MainMenuMessage::Help),
+            button("Options").on_press(MainMenuMessage::Options),
+            button("About").on_press(MainMenuMessage::About),
+            button("Exit").on_press(MainMenuMessage::Exit),
+        ]
+        .padding(20)
+        .spacing(10)
+        .align_items(Alignment::Center)
+        .width(Length::Fill)
+        .height(Length::Fill)
+        .into()
+    }
+}
+
+pub fn main_menu() -> Element<'static, MainMenuMessage> {
+    component(MainMenu {})
+}
+
+/*
+const MENU_BG: Resource = resource!("./nova.bmp");
 
 pub fn make_menu(
     messages: &'static Messages,
@@ -246,3 +287,4 @@ pub fn make_menu(
 
     Ok(container)
 }
+*/
