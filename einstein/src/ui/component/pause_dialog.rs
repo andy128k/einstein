@@ -5,7 +5,7 @@ use crate::ui::widget::any_key::*;
 use crate::ui::widget::container::Container;
 use crate::ui::widget::label::*;
 use crate::ui::widget::widget::*;
-use sdl2::pixels::Color;
+use einstein_visuals::palette::Color;
 
 pub fn new_pause_dialog(messages: &Messages) -> Container<()> {
     let size = Size::new(240, 50);
@@ -17,7 +17,7 @@ pub fn new_pause_dialog(messages: &Messages) -> Container<()> {
             Label::new(
                 size,
                 messages.paused,
-                Color::RGB(255, 255, 0),
+                Color::new(1.0, 1.0, 0.0),
                 HorizontalAlign::Center,
             )
             .no_action(),

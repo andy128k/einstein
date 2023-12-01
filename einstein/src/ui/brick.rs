@@ -2,7 +2,7 @@ use crate::error::{format_err, Result};
 use crate::resources::manager::ResourceManager;
 use crate::ui::common::{HorizontalAlign, Rect, VerticalAlign};
 use crate::ui::widget::common::*;
-use sdl2::pixels::Color;
+use einstein_visuals::palette::Color;
 use sdl2::render::{Canvas, Texture, TextureQuery};
 use sdl2::ttf::Font;
 use sdl2::video::Window;
@@ -21,7 +21,7 @@ impl Text {
         Self {
             text: text.to_string(),
             font_size: FontSize::TEXT,
-            color: Color::RGB(0, 0, 0),
+            color: Color::default(),
             horizontal_align: HorizontalAlign::Center,
             vertical_align: VerticalAlign::Middle,
             shadow: false,
@@ -123,7 +123,7 @@ impl Brick {
         let rect = Rect::new(left as i32, top as i32, self.width, self.height);
         match self.background {
             Some(Background::Color(color)) => {
-                canvas.set_draw_color(color);
+                canvas.set_draw_color(color_to_sdlcolor(&color));
                 canvas
                     .fill_rect(Some(rect_to_rect2(rect)))
                     .map_err(|e| format_err!("{}", e))?;
@@ -246,7 +246,9 @@ fn render_text(
 
     let texture_creator = canvas.texture_creator();
     if shadow {
-        let shadow_surface = font.render(text).blended(Color::RGBA(0, 0, 0, 0))?;
+        let shadow_surface = font
+            .render(text)
+            .blended(sdl2::pixels::Color::RGBA(0, 0, 0, 0))?;
         let shadow_texture = texture_creator.create_texture_from_surface(shadow_surface)?;
         let TextureQuery { width, height, .. } = shadow_texture.query();
         canvas
@@ -258,7 +260,7 @@ fn render_text(
             .map_err(|e| format_err!("{}", e))?;
     }
     {
-        let text_surface = font.render(text).blended(color)?;
+        let text_surface = font.render(text).blended(color_to_sdlcolor(&color))?;
         let text_texture = texture_creator.create_texture_from_surface(text_surface)?;
         let TextureQuery { width, height, .. } = text_texture.query();
         canvas
@@ -288,14 +290,14 @@ fn bevel(
     let right = left + (width as i32) - 1;
     let bottom = top + (height as i32) - 1;
 
-    canvas.set_draw_color(top_left);
+    canvas.set_draw_color(color_to_sdlcolor(&top_left));
     canvas
         .draw_line((left, top), (left, bottom))
         .map_err(|e| format_err!("{}", e))?;
     canvas
         .draw_line((left, top), (right, top))
         .map_err(|e| format_err!("{}", e))?;
-    canvas.set_draw_color(bottom_right);
+    canvas.set_draw_color(color_to_sdlcolor(&bottom_right));
     canvas
         .draw_line((right, top + 1), (right, bottom))
         .map_err(|e| format_err!("{}", e))?;
@@ -321,4 +323,12 @@ fn etched(
     bevel(canvas, inner_rect, top_left, bottom_right)?;
     bevel(canvas, rect, bottom_right, top_left)?;
     Ok(())
+}
+
+fn color_to_sdlcolor(color: &Color) -> sdl2::pixels::Color {
+    sdl2::pixels::Color::RGB(
+        (color.red * 255.0) as u8,
+        (color.green * 255.0) as u8,
+        (color.blue * 255.0) as u8,
+    )
 }

@@ -18,6 +18,7 @@ dirs = "6"
 ropey = "1"
 never = "0.1"
 einstein-puzzle = { path = "../einstein-puzzle" }
+einstein-visuals = { path = "../einstein-visuals" }
 
 [target.'cfg(windows)'.dependencies]
 winapi = { version = "0.3", features = ["winnls"] }

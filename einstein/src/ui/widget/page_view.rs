@@ -7,8 +7,8 @@ use crate::ui::common::{HorizontalAlign, Size};
 use crate::ui::page_layout::*;
 use crate::ui::widget::common::*;
 use crate::ui::widget::widget::*;
+use einstein_visuals::palette::Color;
 use never::Never;
-use sdl2::pixels::Color;
 use std::rc::Rc;
 
 pub struct PageViewState {
@@ -104,7 +104,7 @@ impl Widget<Never> for PageView {
                             Brick::new(w as u32, h as u32).text(
                                 Text::new(&text)
                                     .font_size(FontSize::TEXT)
-                                    .color(Color::RGB(255, 255, 255))
+                                    .color(Color::new(1.0, 1.0, 1.0))
                                     .shadow()
                                     .halign(HorizontalAlign::Left),
                             ),

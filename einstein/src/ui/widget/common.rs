@@ -1,6 +1,6 @@
 use crate::resources::manager::Resource;
 use crate::ui::common::Rect;
-use sdl2::pixels::Color;
+use einstein_visuals::palette::Color;
 
 #[derive(Clone, Copy)]
 pub enum Border {

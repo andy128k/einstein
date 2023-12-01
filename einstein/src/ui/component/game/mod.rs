@@ -1,7 +1,6 @@
 use crate::cell::RefCell;
 use crate::error::*;
 use crate::resources::audio::{APPLAUSE, GLASS};
-use crate::resources::manager::Resource;
 use crate::resources::messages::Messages;
 use crate::storage::*;
 use crate::ui::common::Size;
@@ -25,6 +24,7 @@ use crate::ui::widget::container::Container;
 use crate::ui::widget::widget::*;
 use einstein_puzzle::puzzle_gen::generate_puzzle;
 use einstein_puzzle::rules::{apply, Possibilities, PuzzleSize, Rule, SolvedPuzzle};
+use einstein_visuals::palette::Color;
 use rand::{rng, Rng};
 use sdl2::keyboard::Keycode;
 use serde::{Deserialize, Serialize};
@@ -77,8 +77,6 @@ pub struct GamePrivate {
 
     pub hinted: bool,
 }
-
-const RAIN: Resource = resource!("./rain.bmp");
 
 impl GamePrivate {
     pub fn new() -> Result<Rc<RefCell<GamePrivate>>> {
@@ -193,11 +191,13 @@ impl GamePrivate {
     }
 }
 
+const BACKGROUND: Background = Background::Color(Color::new(0.95, 0.95, 0.95));
+
 fn game_popup_background<A: 'static>(
     messages: &'static Messages,
     state: &Rc<RefCell<GamePrivate>>,
 ) -> Container<A> {
-    Container::screen_modal(Background::Image(&RAIN, None)).add(
+    Container::screen_modal(BACKGROUND).add(
         8,
         10,
         GameTitle::new(messages.einstein_puzzle, state.clone()).no_action(),
@@ -256,7 +256,7 @@ pub fn new_game_widget(
     let show_scores_trigger = Rc::new(RefCell::new(None));
     let failure_trigger = Rc::new(RefCell::new(None));
 
-    let mut container = Container::<()>::screen_modal(Background::Image(&RAIN, None));
+    let mut container = Container::<()>::screen_modal(BACKGROUND);
 
     container.push(
         8,

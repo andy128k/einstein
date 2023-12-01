@@ -3,8 +3,8 @@ use crate::ui::brick::*;
 use crate::ui::common::{HorizontalAlign, Size, VerticalAlign};
 use crate::ui::widget::common::*;
 use crate::ui::widget::widget::*;
+use einstein_visuals::palette::Color;
 use never::Never;
-use sdl2::pixels::Color;
 
 pub struct Label {
     size: Size,
@@ -32,7 +32,7 @@ impl Label {
             size,
             text: text.to_string(),
             font_size: FontSize::TITLE,
-            color: Color::RGB(255, 255, 0),
+            color: Color::new(1.0, 1.0, 0.0),
             horizontal_align: HorizontalAlign::Center,
             vertical_align: VerticalAlign::Middle,
         }

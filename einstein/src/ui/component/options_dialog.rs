@@ -6,8 +6,8 @@ use crate::ui::component::dialog::*;
 use crate::ui::widget::container::Container;
 use crate::ui::widget::label::*;
 use crate::ui::widget::widget::*;
+use einstein_visuals::palette::Color;
 use sdl2::keyboard::Keycode;
-use sdl2::pixels::Color;
 use std::rc::Rc;
 
 #[derive(Clone)]
@@ -49,7 +49,7 @@ pub fn new_options_dialog(
         Label::new(
             Size::new(300, 20),
             messages.fullscreen,
-            Color::RGB(255, 255, 255),
+            Color::new(1.0, 1.0, 1.0),
             HorizontalAlign::Left,
         )
         .no_action(),
@@ -60,7 +60,7 @@ pub fn new_options_dialog(
         Label::new(
             Size::new(300, 20),
             messages.volume,
-            Color::RGB(255, 255, 255),
+            Color::new(1.0, 1.0, 1.0),
             HorizontalAlign::Left,
         )
         .no_action(),

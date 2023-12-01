@@ -3,7 +3,7 @@ use crate::resources::background::{
     MARBLE_PATTERN, MARBLE_PATTERN_HIGHLIGHTED, RED_PATTERN, RED_PATTERN_HIGHLIGHTED,
 };
 use crate::ui::widget::common::Background;
-use sdl2::pixels::Color;
+use einstein_visuals::palette::Color;
 
 #[derive(Clone, Copy)]
 pub enum DialogTheme {
@@ -29,19 +29,19 @@ impl DialogTheme {
 
     pub fn text_color(&self) -> Color {
         match self {
-            DialogTheme::Blue => Color::RGB(255, 255, 0),
-            DialogTheme::Green => Color::RGB(255, 255, 0),
-            DialogTheme::White => Color::RGB(255, 0, 0),
-            DialogTheme::Red => Color::RGB(255, 255, 255),
+            DialogTheme::Blue => Color::new(1.0, 1.0, 0.0),
+            DialogTheme::Green => Color::new(1.0, 1.0, 0.0),
+            DialogTheme::White => Color::new(1.0, 0.0, 0.0),
+            DialogTheme::Red => Color::new(1.0, 1.0, 1.0),
         }
     }
 
     pub fn colors3d(&self) -> (Color, Color) {
         match self {
-            DialogTheme::Blue => (Color::RGB(200, 235, 255), Color::RGB(50, 50, 70)),
-            DialogTheme::Green => (Color::RGB(136, 160, 140), Color::RGB(50, 70, 50)),
-            DialogTheme::White => (Color::RGB(255, 255, 255), Color::RGB(70, 70, 70)),
-            DialogTheme::Red => (Color::RGB(200, 160, 160), Color::RGB(70, 50, 50)),
+            DialogTheme::Blue => (Color::new(0.8, 0.92, 1.0), Color::new(0.2, 0.2, 0.3)),
+            DialogTheme::Green => (Color::new(0.53, 0.63, 0.55), Color::new(0.2, 0.3, 0.2)),
+            DialogTheme::White => (Color::new(1.0, 1.0, 1.0), Color::new(0.2, 0.3, 0.3)),
+            DialogTheme::Red => (Color::new(0.8, 0.63, 0.63), Color::new(0.2, 0.2, 0.2)),
         }
     }
 }

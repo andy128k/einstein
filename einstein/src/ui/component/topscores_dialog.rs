@@ -7,8 +7,8 @@ use crate::ui::widget::container::Container;
 use crate::ui::widget::label::*;
 use crate::ui::widget::widget::*;
 use crate::util::time::sec_to_str;
+use einstein_visuals::palette::Color;
 use sdl2::keyboard::Keycode;
-use sdl2::pixels::Color;
 
 pub fn create_topscores_dialog(
     scores: &Scores,
@@ -28,9 +28,9 @@ pub fn create_topscores_dialog(
                 GridBuilder::new(Container::container(Size::new(300, 250), None, None), 3, 1);
             for (i, score) in scores.0.iter().enumerate() {
                 let color = if highlight == Some(i) {
-                    Color::RGB(255, 255, 0)
+                    Color::new(1.0, 1.0, 0.0)
                 } else {
-                    Color::RGB(255, 255, 255)
+                    Color::new(1.0, 1.0, 1.0)
                 };
 
                 grid = grid

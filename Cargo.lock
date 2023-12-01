@@ -144,6 +144,7 @@ dependencies = [
  "debug-cell",
  "dirs",
  "einstein-puzzle",
+ "einstein-visuals",
  "lazy_static",
  "libc",
  "never",

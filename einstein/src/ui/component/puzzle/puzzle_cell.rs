@@ -1,10 +1,6 @@
 use crate::cell::RefCell;
 use crate::resources::audio::LASER;
 use crate::resources::manager::ResourceManager;
-use crate::resources::thing::{
-    get_small_thing_rect, get_thing_rect, EMPTY_TILE, LARGE_THINGS_ATLAS,
-    LARGE_THINGS_ATLAS_HIGHLIGHTED, SMALL_THINGS_ATLAS, SMALL_THINGS_ATLAS_HIGHLIGHTED,
-};
 use crate::ui::brick::*;
 use crate::ui::common::{Rect, Size};
 use crate::ui::component::game::GamePrivate;
@@ -12,6 +8,7 @@ use crate::ui::context::Context;
 use crate::ui::widget::common::*;
 use crate::ui::widget::widget::*;
 use einstein_puzzle::rules::{Kind, Thing, Value};
+use einstein_visuals::palette::{default_palette, ColorModifcation, PaletteColor};
 use sdl2::mouse::MouseButton;
 use std::cell::Cell;
 use std::rc::Rc;
@@ -207,6 +204,7 @@ impl Widget<PuzzleAction> for PuzzleCell {
     fn draw(&self, _resource_manager: &dyn ResourceManager) -> Brick {
         let row = self.row;
         let col = self.col;
+        let palette = default_palette();
 
         let mut brick = Brick::new(FIELD_TILE_WIDTH, FIELD_TILE_HEIGHT);
 
@@ -214,17 +212,18 @@ impl Widget<PuzzleAction> for PuzzleCell {
             let thing = Thing { row, value };
             let highlight = self.highlighted.get() == Some(None);
 
-            let rect = get_thing_rect(thing);
-            brick = brick.background(Background::Image(
-                if highlight {
-                    &LARGE_THINGS_ATLAS_HIGHLIGHTED
-                } else {
-                    &LARGE_THINGS_ATLAS
-                },
-                Some(rect),
-            ));
+            brick = brick
+                .background(Background::Color(
+                    *palette.get(PaletteColor::for_kind(self.row), ColorModifcation::Normal),
+                ))
+                .text(
+                    Text::new(thing.to_string())
+                        .color(*palette.get(PaletteColor::Stroke, ColorModifcation::Normal)),
+                );
         } else {
-            brick = brick.background(Background::Image(&EMPTY_TILE, None));
+            brick = brick.background(Background::Color(
+                *palette.get(PaletteColor::Background, ColorModifcation::Normal),
+            ));
 
             for value in self.all_values() {
                 let choice_rect = self.local_choice_cell_rect(value);
@@ -235,22 +234,23 @@ impl Widget<PuzzleAction> for PuzzleCell {
                     .possibilities
                     .is_possible(col as u8, thing)
                 {
-                    let highlight = self.highlighted.get() == Some(Some(value));
+                    let modification = if self.highlighted.get() == Some(Some(value)) {
+                        ColorModifcation::Faded
+                    } else {
+                        ColorModifcation::Normal
+                    };
 
-                    let rect = get_small_thing_rect(thing);
                     brick.push(
                         choice_rect.left as u32,
                         choice_rect.top as u32,
-                        Brick::new(choice_rect.width, choice_rect.height).background(
-                            Background::Image(
-                                if highlight {
-                                    &SMALL_THINGS_ATLAS_HIGHLIGHTED
-                                } else {
-                                    &SMALL_THINGS_ATLAS
-                                },
-                                Some(rect),
+                        Brick::new(choice_rect.width, choice_rect.height)
+                            .background(Background::Color(
+                                *palette.get(PaletteColor::for_kind(self.row), modification),
+                            ))
+                            .text(
+                                Text::new(thing.to_string())
+                                    .color(*palette.get(PaletteColor::Stroke, modification)),
                             ),
-                        ),
                     );
                 }
             }

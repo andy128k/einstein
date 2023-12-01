@@ -6,13 +6,13 @@ use crate::ui::widget::container::Container;
 use crate::ui::widget::input_field::*;
 use crate::ui::widget::label::*;
 use crate::ui::widget::widget::*;
+use einstein_visuals::palette::Color;
 use sdl2::keyboard::Keycode;
-use sdl2::pixels::Color;
 use std::rc::Rc;
 
 pub fn new_game_name(name: &str, messages: &Messages) -> Container<DialogResult<String>> {
     let theme = DialogTheme::Blue;
-    let yellow = Color::RGB(255, 255, 0);
+    let yellow = Color::new(1.0, 1.0, 0.0);
 
     let state = Rc::new(RefCell::new(name.to_string()));
 

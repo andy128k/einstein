@@ -7,8 +7,8 @@ use crate::ui::context::Context;
 use crate::ui::widget::common::*;
 use crate::ui::widget::widget::*;
 use crate::util::time::sec_to_str;
+use einstein_visuals::palette::Color;
 use never::Never;
-use sdl2::pixels::Color;
 use std::cell::Cell;
 use std::rc::Rc;
 use std::time::Duration;
@@ -64,7 +64,7 @@ impl Widget<Never> for GameTitle {
             .text(
                 Text::new(&self.title)
                     .font_size(FontSize::TITLE)
-                    .color(Color::RGB(255, 255, 0))
+                    .color(Color::new(1.0, 1.0, 0.0))
                     .shadow()
                     .halign(HorizontalAlign::Center),
             )
@@ -72,11 +72,11 @@ impl Widget<Never> for GameTitle {
                 self.get_size().width - PADDING - WATCH_WIDTH,
                 PADDING,
                 Brick::new(WATCH_WIDTH, self.get_size().height - (2 * PADDING))
-                    .background(Background::Color(Color::RGB(48, 0, 255)))
+                    .background(Background::Color(Color::new(0.2, 0.0, 1.0)))
                     .text(
                         Text::new(s)
                             .font_size(FontSize::TEXT)
-                            .color(Color::RGB(255, 255, 255))
+                            .color(Color::new(1.0, 1.0, 1.0))
                             .halign(HorizontalAlign::Right),
                     ),
             )

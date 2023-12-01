@@ -3,8 +3,8 @@ use crate::ui::brick::*;
 use crate::ui::common::Size;
 use crate::ui::widget::button::*;
 use crate::ui::widget::common::*;
+use einstein_visuals::palette::Color;
 use sdl2::keyboard::Keycode;
-use sdl2::pixels::Color;
 
 const BUTTON_BG_BYTES: Resource = resource!("./btn.bmp");
 const BUTTON_BG_HIGHLIGHTED_BYTES: Resource = resource!("./btn-highlighted.bmp");
@@ -26,7 +26,7 @@ impl ButtonRenderer for GameButton {
             .text(
                 Text::new(&self.text)
                     .font_size(FontSize::BUTTON)
-                    .color(Color::RGB(255, 255, 0))
+                    .color(Color::new(1.0, 1.0, 0.0))
                     .shadow(),
             )
     }

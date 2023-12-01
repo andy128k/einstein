@@ -18,8 +18,8 @@ use crate::ui::widget::container::Container;
 use crate::ui::widget::label::*;
 use crate::ui::widget::menu_button::*;
 use crate::ui::widget::widget::*;
+use einstein_visuals::palette::Color;
 use sdl2::keyboard::Keycode;
-use sdl2::pixels::Color;
 use std::rc::Rc;
 
 const MENU_BG: Resource = resource!("./nova.bmp");
@@ -61,7 +61,7 @@ pub fn make_menu(
         Label::new(
             Size::new(800, 30),
             "http://games.flowix.com",
-            Color::RGB(255, 255, 0),
+            Color::new(1.0, 1.0, 0.0),
             HorizontalAlign::Center,
         )
         .no_action(),

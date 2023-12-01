@@ -5,9 +5,9 @@ use crate::ui::common::{HorizontalAlign, Size};
 use crate::ui::context::Context;
 use crate::ui::widget::common::*;
 use crate::ui::widget::widget::*;
+use einstein_visuals::palette::Color;
 use ropey::Rope;
 use sdl2::keyboard::Keycode;
-use sdl2::pixels::Color;
 use std::cell::Cell;
 use std::time::{Duration, Instant};
 
@@ -137,13 +137,13 @@ impl Widget<String> for InputField {
 
         let mut brick = Brick::new(self.get_size().width, self.get_size().height)
             .border(Border::Beveled(
-                Color::RGB(128, 128, 128),
-                Color::RGB(255, 255, 255),
+                Color::new(0.5, 0.5, 0.5),
+                Color::new(1.0, 1.0, 1.0),
             ))
             .text(
                 Text::new(&self.text.borrow())
                     .font_size(font_size)
-                    .color(Color::RGB(255, 255, 0))
+                    .color(Color::new(1.0, 1.0, 0.0))
                     .shadow()
                     .halign(HorizontalAlign::Left),
             );
@@ -167,7 +167,7 @@ impl Widget<String> for InputField {
                 0
             };
             let cursor = Brick::new(2, self.get_size().height - 8)
-                .background(Background::Color(Color::RGB(33, 33, 33)));
+                .background(Background::Color(Color::new(0.1, 0.1, 0.1)));
             brick.push(pos as u32, 4, cursor);
         }
 

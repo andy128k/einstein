@@ -2,7 +2,7 @@ use super::theme::DialogTheme;
 use crate::ui::brick::*;
 use crate::ui::widget::checkbox::Checkbox;
 use crate::ui::widget::common::*;
-use sdl2::pixels::Color;
+use einstein_visuals::palette::Color;
 
 pub fn dialog_checkbox(theme: DialogTheme, checked: bool) -> Checkbox {
     Checkbox::new(
@@ -16,7 +16,7 @@ pub fn dialog_checkbox(theme: DialogTheme, checked: bool) -> Checkbox {
                 .background(background)
                 .border(border);
             if checked {
-                brick = brick.text(Text::new("X").color(Color::RGB(255, 255, 255)).shadow());
+                brick = brick.text(Text::new("X").color(Color::new(1.0, 1.0, 1.0)).shadow());
             }
             brick
         },

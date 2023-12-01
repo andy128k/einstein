@@ -4,8 +4,8 @@ use crate::ui::component::dialog::*;
 use crate::ui::widget::container::Container;
 use crate::ui::widget::label::*;
 use crate::ui::widget::widget::*;
+use einstein_visuals::palette::Color;
 use sdl2::keyboard::Keycode;
-use sdl2::pixels::Color;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -24,7 +24,7 @@ pub fn create_about_dialog(messages: &Messages) -> Container<()> {
             Label::new(
                 Size::new(360, 20),
                 messages.einstein_puzzle,
-                Color::RGB(255, 255, 255),
+                Color::new(1.0, 1.0, 1.0),
                 HorizontalAlign::Center,
             )
             .no_action(),
@@ -35,7 +35,7 @@ pub fn create_about_dialog(messages: &Messages) -> Container<()> {
             Label::new(
                 Size::new(360, 20),
                 &format!("{}{}", messages.version, VERSION),
-                Color::RGB(255, 255, 255),
+                Color::new(1.0, 1.0, 1.0),
                 HorizontalAlign::Center,
             )
             .no_action(),
@@ -46,7 +46,7 @@ pub fn create_about_dialog(messages: &Messages) -> Container<()> {
             Label::new(
                 Size::new(360, 20),
                 messages.copyright,
-                Color::RGB(255, 255, 255),
+                Color::new(1.0, 1.0, 1.0),
                 HorizontalAlign::Center,
             )
             .no_action(),
@@ -57,7 +57,7 @@ pub fn create_about_dialog(messages: &Messages) -> Container<()> {
             Label::new(
                 Size::new(360, 20),
                 "http://games.flowix.com",
-                Color::RGB(255, 255, 0),
+                Color::new(1.0, 1.0, 0.0),
                 HorizontalAlign::Center,
             )
             .no_action(),
