@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/dev/andy128k/EinsteinPuzzle/icons">
+    <file alias="einstein-puzzle.svg">data/einstein-puzzle.svg</file>
+    <file alias="scalable/actions/open-menu-symbolic.svg">data/open-menu-symbolic.svg</file>
+    <file alias="scalable/actions/pause-symbolic.svg">data/pause-symbolic.svg</file>
+    <file alias="scalable/actions/start-symbolic.svg">data/start-symbolic.svg</file>
+    <file alias="time-symbolic.svg">data/time-symbolic.svg</file>
+  </gresource>
+</gresources>
